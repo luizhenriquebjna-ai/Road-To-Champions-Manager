@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road To Champions Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menu" class="screen active">
+  <h1>⚽ Road To Champions</h1>
+  <p>Simulador de treinador com ligas, mercado, base, estádio e partidas animadas.</p>
+
+  <div class="box">
+    <label>Liga</label>
+    <select id="leagueSelect"></select>
+
+    <label>Clube</label>
+    <select id="clubSelect"></select>
+
+    <button id="startBtn">Começar carreira</button>
+  </div>
+</div>
+
+<div id="game" class="screen">
+  <header>
+    <h2 id="clubName">Clube</h2>
+    <div>
+      <span>Temporada: <b id="season">1</b></span>
+      <span>Rodada: <b id="round">0</b>/<b id="maxRounds">0</b></span>
+      <span>Dinheiro: R$ <b id="money">0</b> mi</span>
+      <span>Reputação: <b id="rep">50</b></span>
+    </div>
+  </header>
+
+  <nav>
+    <button data-page="dashboard">Dashboard</button>
+    <button data-page="squad">Elenco</button>
+    <button data-page="market">Mercado</button>
+    <button data-page="academy">Base</button>
+    <button data-page="training">Treinos</button>
+    <button data-page="stadium">Estádio</button>
+    <button data-page="sponsors">Patrocínio</button>
+    <button data-page="table">Tabela</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="page active">
+      <h2>⚽ Centro da Partida</h2>
+      <section id="calendar" class="page">
+  <h2>📅 Calendário da Temporada</h2>
+  <div id="calendarList"></div>
+</section>////////////////////////////////////////////////////
+
+      <div class="match-card">
+        <div class="scoreboard">
+          <span id="homeTeam">Casa</span>
+          <strong id="score">0 x 0</strong>
+          <span id="awayTeam">Visitante</span>
+        </div>
+
+        <canvas id="field" width="900" height="420"></canvas>
+
+        <p id="minute">0'</p>
+        <div id="events"></div>
+      </div>
+
+      <button id="playBtn">▶ Jogar próxima partida</button>
+      <button id="endSeasonBtn" class="gold hidden">🏁 Finalizar temporada</button>
+
+      <h2>📰 Notícias</h2>
+      <div id="news"></div>
+    </section>
+
+    <section id="squad" class="page"><h2>👥 Elenco</h2><div id="squadList"></div></section>
+    <section id="market" class="page"><h2>💰 Mercado</h2><div id="marketList"></div></section>
+    <section id="academy" class="page"><h2>⭐ Academia de Base</h2><div id="academyList"></div></section>
+    <section id="training" class="page"><h2>🏃 Treinos</h2><div id="trainingList"></div></section>
+    <section id="stadium" class="page"><h2>🏟️ Estádio</h2><div id="stadiumInfo"></div></section>
+    <section id="sponsors" class="page"><h2>💼 Patrocinadores</h2><div id="sponsorList"></div></section>
+    <section id="table" class="page"><h2>🏆 Tabela</h2><div id="tableList"></div></section>
+  </main>
+</div>
+
+<div id="offers" class="modal hidden">
+  <div class="modal-box">
+    <h2>📩 Propostas de clubes</h2>
+    <div id="offerList"></div>
+    <button onclick="stayClub()">Continuar no clube atual</button>
+  </div>
+</div>
+<button data-page="calendar">Calendário</button>
+</section>
+
+<script src="leagues.js"></script>
+<script src="squads.js"></script>
+<script src="competitions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
